@@ -45,9 +45,14 @@ class LastCommand(Command):
         self.session = session
 
     def execute(self) -> str:
-        # TODO: read the latest saved entry; reuse formatting, never calculate again.
-        raise NotImplementedError("Implement last successful result")
+        history = self.session.get_history()
 
+        if not history:
+            return "History is empty."
+
+        calculation, result = history[-1]
+
+        return _format_entry(calculation, result)
 
 class ClearHistoryCommand(Command):
     def __init__(self, session):
